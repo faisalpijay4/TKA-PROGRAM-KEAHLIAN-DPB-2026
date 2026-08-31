@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Busana Lab — Media Pembelajaran Interaktif Desain Produksi Busana SMK</title>
+<style>
+:root{
+  --pri:#6366f1; --pri2:#8b5cf6; --deep:#4338ca; --bg:#f6f7ff; --card:#ffffff;
+  --ink:#1e293b; --mut:#6b7280; --line:#e6e9f4; --ok:#16a34a; --okbg:#f0fdf4;
+  --bad:#dc2626; --badbg:#fef2f2; --warn:#d97706; --warnbg:#fffbeb; --chip:#eef2ff;
+  --fs:1; --r:18px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.6;
+ background-image:radial-gradient(600px 300px at 90% -50px, #e0e7ff88, transparent), radial-gradient(500px 260px at -80px 200px, #fae8ff77, transparent);}
+button{font-family:inherit}
+/* ---------- Topbar ---------- */
+.topbar{position:sticky; top:0; z-index:50; background:linear-gradient(90deg,#6366f1,#8b5cf6 60%,#a855f7); color:#fff; padding:10px 16px; display:flex; align-items:center; gap:10px; box-shadow:0 4px 18px rgba(99,102,241,.28)}
+.topbar .logo{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+.topbar h1{font-size:17px; font-weight:800; letter-spacing:.2px}
+.topbar .sub{font-size:11.5px; opacity:.9}
+.topbar .spacer{flex:1}
+.fsbtn{border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:10px;min-width:34px;height:34px;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}
+.fsbtn:hover{background:rgba(255,255,255,.32)}
+.stat-chip{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:5px 12px; font-size:12px; white-space:nowrap; font-weight:600}
+/* ---------- Layout ---------- */
+.wrap{display:flex; min-height:calc(100vh - 62px)}
+nav{width:230px; flex:0 0 auto; background:#fff; border-right:1px solid var(--line); padding:14px 10px; position:sticky; top:62px; height:calc(100vh - 62px); overflow-y:auto}
+nav button{display:flex; align-items:center; gap:11px; width:100%; text-align:left; border:none; background:transparent; padding:11px 12px; border-radius:14px; font-size:13.5px; font-weight:700; color:var(--mut); cursor:pointer; margin-bottom:3px; transition:.15s}
+nav button .emo{font-size:18px; width:26px; text-align:center}
+nav button:hover{background:#f3f4ff; color:var(--deep); transform:translateX(2px)}
+nav button.on{background:linear-gradient(90deg,#eef2ff,#f5f3ff); color:var(--deep); box-shadow:inset 4px 0 0 var(--pri)}
+main{flex:1; padding:24px; max-width:1060px; margin:0 auto; width:100%}
+h2.sec{font-size:22px; margin-bottom:4px; color:#312e81; font-weight:800}
+p.lead{color:var(--mut); margin-bottom:16px; font-size:13.5px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-bottom:16px; box-shadow:0 2px 10px rgba(30,41,59,.05)}
+.grid{display:grid; gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+/* ---------- Chips & buttons ---------- */
+.chip{display:inline-block; border-radius:999px; padding:3px 10px; font-size:11px; font-weight:800; margin:2px 4px 2px 0; letter-spacing:.2px}
+.chip.blue{background:#e0f2fe; color:#0369a1}
+.chip.purple{background:#f3e8ff; color:#7e22ce}
+.chip.green{background:#dcfce7; color:#15803d}
+.chip.amber{background:#fef3c7; color:#b45309}
+.chip.slate{background:#eef1f6; color:#475569}
+.chip.rose{background:#ffe4e6; color:#be123c}
+.btn{display:inline-flex; align-items:center; gap:8px; background:linear-gradient(90deg,var(--pri),var(--pri2)); color:#fff; border:none; border-radius:999px; padding:10px 18px; font-size:13.5px; font-weight:800; cursor:pointer; transition:.15s; box-shadow:0 3px 10px rgba(99,102,241,.3)}
+.btn:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(99,102,241,.38); filter:brightness(1.05)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff; color:var(--deep); border:1.5px solid #c7d2fe; box-shadow:none}
+.btn.ghost:hover{background:var(--chip)}
+.btn.gray{background:#eef1f6; color:#475569; box-shadow:none}
+.btn.gray:hover{background:#e2e8f0}
+.btn.ok{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+/* ---------- Teks bacaan ---------- */
+.passage{background:linear-gradient(180deg,#ffffff,#fbfcff); border:1px solid var(--line); border-left:5px solid var(--pri); border-radius:14px; padding:18px 20px; margin:12px 0; font-size:calc(15px*var(--fs)); line-height:1.75}
+.passage p{margin-bottom:11px; max-width:72ch}
+.passage h4.ptitle{font-size:calc(16.5px*var(--fs)); color:#312e81; margin-bottom:10px; font-weight:800}
+/* ---------- Kartu soal ---------- */
+.qcard{border:1px solid var(--line); border-radius:16px; padding:18px; margin:14px 0; background:#fff; box-shadow:0 2px 8px rgba(30,41,59,.05); animation:fadeUp .35s ease}
+.qcard .qtext{font-weight:800; font-size:calc(15px*var(--fs)); margin:10px 0 12px; color:#111827}
+.opt{display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:10px 12px; margin:7px 0; font-size:calc(13.5px*var(--fs)); cursor:pointer; transition:.13s}
+.opt:hover{border-color:#a5b4fc; background:#f8f9ff; transform:translateX(2px)}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--pri); background:var(--chip); box-shadow:0 0 0 2px #c7d2fe}
+.opt.ok{border-color:var(--ok); background:var(--okbg)}
+.opt.bad{border-color:var(--bad); background:var(--badbg); animation:shake .3s}
+.opt .key{font-weight:800; flex:0 0 26px; height:26px; border-radius:50%; background:var(--chip); color:var(--deep); display:inline-flex; align-items:center; justify-content:center; font-size:12.5px; margin-top:1px}
+.opt.ok .key{background:#bbf7d0; color:#14532d}
+.opt.bad .key{background:#fecaca; color:#7f1d1d}
+.catrow{border:1.5px dashed #c7d2fe; border-radius:14px; padding:10px 12px; margin:9px 0; background:#fafbff}
+.catrow .item{font-size:calc(13.5px*var(--fs)); font-weight:700; margin-bottom:7px}
+.catbtns button{border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:5px 14px; margin-right:6px; font-size:12px; font-weight:800; cursor:pointer; color:var(--mut); transition:.12s}
+.catbtns button:hover{border-color:#a5b4fc}
+.catbtns button.sel{border-color:var(--pri); color:var(--deep); background:var(--chip)}
+.catbtns button.ok{border-color:var(--ok); color:var(--ok); background:var(--okbg)}
+.catbtns button.bad{border-color:var(--bad); color:var(--bad); background:var(--badbg)}
+.fb{border-radius:14px; padding:12px 16px; margin-top:12px; font-size:calc(13.5px*var(--fs)); animation:pop .3s ease}
+.fb.ok{background:var(--okbg); border:1.5px solid #bbf7d0; color:#166534}
+.fb.bad{background:var(--badbg); border:1.5px solid #fecaca; color:#991b1b}
+.fb .expl{margin-top:9px; color:#374151; background:#fff; border-radius:12px; padding:10px 12px; font-size:calc(13px*var(--fs)); border:1px solid var(--line)}
+/* ---------- Tabel ---------- */
+table{width:100%; border-collapse:collapse; font-size:13px}
+th,td{border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top}
+th{background:#f5f6ff; font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; color:#4338ca}
+tr:nth-child(even) td{background:#fbfcff}
+/* ---------- Hero & modul ---------- */
+.hero{background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#d946ef); color:#fff; border-radius:22px; padding:28px; margin-bottom:18px; position:relative; overflow:hidden}
+.hero::after{content:"🎓"; position:absolute; right:18px; top:14px; font-size:64px; opacity:.25; transform:rotate(12deg)}
+.hero h2{font-size:25px; margin-bottom:8px; font-weight:800}
+.hero p{opacity:.95; font-size:14px; max-width:68ch}
+.stat{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:14px; padding:12px 16px; backdrop-filter:blur(2px)}
+.stat b{font-size:22px; display:block}
+.stat span{font-size:11.5px; opacity:.9}
+.modcard{display:block; border:1.5px solid var(--line); border-radius:18px; padding:18px; background:#fff; cursor:pointer; transition:.18s; text-align:left}
+.modcard:hover{border-color:var(--pri); transform:translateY(-3px); box-shadow:0 10px 24px rgba(99,102,241,.15)}
+.modcard h3{font-size:15px; color:#312e81; margin:8px 0 4px; font-weight:800}
+.modcard p{font-size:12.5px; color:var(--mut)}
+.modcard .bemo{font-size:26px}
+/* jalur belajar */
+.path{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:14px 0}
+@media(max-width:800px){.path{grid-template-columns:1fr 1fr}}
+.step{border:1.5px solid var(--line); border-radius:16px; padding:14px; background:#fff; position:relative; cursor:pointer; transition:.15s}
+.step:hover{border-color:var(--pri); transform:translateY(-2px)}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--chip);color:var(--deep);font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.step.done .n{background:#dcfce7;color:#15803d}
+.step b{font-size:13.5px; color:#111827}
+.step p{font-size:11.5px; color:var(--mut); margin-top:2px}
+/* ---------- Lain-lain ---------- */
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.dot.g{background:var(--ok)} .dot.r{background:var(--bad)} .dot.n{background:#cbd5e1}
+.timer{font-variant-numeric:tabular-nums; font-weight:800; font-size:15px; background:#312e81; color:#fde047; padding:6px 14px; border-radius:12px}
+.ansdot{width:32px;height:32px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:12px;cursor:pointer;margin:3px;transition:.12s}
+.ansdot:hover{border-color:var(--pri)}
+.ansdot.done{background:linear-gradient(135deg,var(--pri),var(--pri2));border-color:transparent;color:#fff}
+details.acc{border:1px solid var(--line); border-radius:14px; margin:8px 0; background:#fff}
+details.acc summary{cursor:pointer; padding:12px 14px; font-weight:800; font-size:13.5px; color:#312e81; list-style:none; display:flex; align-items:center; gap:8px}
+details.acc summary::before{content:"▸"; color:var(--pri); transition:.15s}
+details.acc[open] summary::before{transform:rotate(90deg)}
+details.acc .body{padding:0 14px 14px}
+.flip{perspective:900px; cursor:pointer}
+.flip .inner{position:relative; width:100%; min-height:180px; transform-style:preserve-3d; transition:.5s}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.flip .face{position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:18px; text-align:center}
+.flip .front{background:linear-gradient(135deg,#6366f1,#a855f7); color:#fff}
+.flip .back{background:#fff; border:2px solid var(--pri); transform:rotateY(180deg); color:var(--ink)}
+.bar{height:10px; background:#e8ebf5; border-radius:99px; overflow:hidden; margin:4px 0 10px}
+.bar i{display:block; height:100%; background:linear-gradient(90deg,var(--pri),var(--pri2)); border-radius:99px; transition:width .6s ease}
+/* infografis */
+.infog{background:linear-gradient(180deg,#faf5ee,#f7f1ea); border-radius:18px; padding:22px; margin:12px 0; border:1px solid #eadfce}
+.infog h3{font-size:19px; letter-spacing:.3px; color:#1f2a44; text-align:center; font-weight:800; text-transform:uppercase; margin-bottom:6px}
+.infog .ig-intro{text-align:center; font-size:calc(13px*var(--fs)); color:#3c4a63; margin-bottom:16px}
+.ig-step{display:flex; gap:14px; margin-bottom:15px; align-items:flex-start}
+.ig-num{font-size:26px; font-weight:800; color:#1f2a44; flex:0 0 30px}
+.ig-ic{flex:0 0 46px; height:46px; display:flex; align-items:center; justify-content:center}
+.ig-t{font-weight:800; color:#1f2a44; text-transform:uppercase; font-size:calc(13.5px*var(--fs)); letter-spacing:.3px}
+.ig-d{font-size:calc(13px*var(--fs)); color:#3c4a63}
+.small{font-size:12px; color:var(--mut)}
+footer{padding:20px; text-align:center; color:var(--mut); font-size:12px}
+textarea{width:100%; border:1.5px solid var(--line); border-radius:14px; padding:12px; font-size:13.5px; font-family:inherit; min-height:140px; background:#fff}
+input[type=text]{border:1.5px solid var(--line); border-radius:999px; padding:10px 16px; font-size:13.5px; width:100%; background:#fff}
+input[type=text]:focus,textarea:focus{outline:2px solid #c7d2fe; border-color:var(--pri)}
+.hintline{background:var(--warnbg); border:1px solid #fde68a; color:var(--warn); border-radius:12px; padding:9px 14px; font-size:12.5px; margin-bottom:12px}
+/* toast + confetti + animasi */
+#toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(16px); opacity:0; transition:.28s; background:#1e293b; color:#fff; padding:11px 20px; border-radius:999px; font-size:13px; font-weight:700; z-index:120; pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,.25); max-width:88vw; text-align:center}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed; width:9px; height:9px; border-radius:2px; pointer-events:none; z-index:130; animation:cfall .9s ease-out forwards}
+@keyframes cfall{to{transform:translate(var(--dx),var(--dy)) rotate(560deg); opacity:0}}
+@keyframes pop{0%{transform:scale(.92); opacity:0}100%{transform:scale(1); opacity:1}}
+@keyframes fadeUp{0%{transform:translateY(8px); opacity:0}100%{transform:translateY(0); opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* ---------- Mobile: bottom nav ala aplikasi ---------- */
+@media(max-width:640px){
+ .wrap{flex-direction:column}
+ nav{position:fixed; bottom:0; left:0; right:0; top:auto; width:100%; height:auto; display:flex; overflow-x:auto; background:#fff; border-right:none; border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(30,41,59,.1); z-index:60; padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+ nav button{flex:0 0 auto; flex-direction:column; gap:3px; width:auto; margin:0 2px; padding:7px 12px; font-size:10px}
+ nav button .emo{font-size:19px; width:auto}
+ nav button.on{box-shadow:inset 0 -3px 0 var(--pri)}
+ main{padding:16px 14px 96px}
+ #toast{bottom:86px}
+ .topbar h1{font-size:15px}
+ .topbar .sub{display:none}
+}
+@media print{nav,.topbar,.no-print,#toast{display:none!important} main{max-width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">🧵</div>
+  <div>
+    <h1>Busana Lab</h1>
+    <div class="sub">Media Pembelajaran Interaktif • Desain Produksi Busana • SMK/MAK</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="fsbtn no-print" id="fs-minus" title="Kecilkan huruf bacaan">A−</button>
+  <button class="fsbtn no-print" id="fs-plus" title="Besarkan huruf bacaan">A＋</button>
+  <div class="stat-chip" id="chip-progress">—</div>
+</header>
+<div class="wrap">
+<nav id="nav" class="no-print"></nav>
+<main id="main"></main>
+</div>
+<div id="toast" class="no-print"></div>
+<footer>Sumber materi: <b>Kerangka Asesmen TKA Program Keahlian Busana — Pusmendik, Kemendikdasmen</b> (6 contoh soal resmi) + materi pengembangan sesuai CP Keputusan BSKAP No. 046/H/KR/2025. 💜</footer>
+<script>
+/* ============================================================
+   DATA — Media Pembelajaran Interaktif TKA Program Keahlian Busana (SMK/MAK)
+   Sumber resmi: Kerangka Asesmen TKA Program Keahlian Busana — Pusmendik
+   (muatan merujuk Keputusan Kepala BSKAP No. 046/H/KR/2025)
+   ============================================================ */
+const COMP_NAMES = { 1:"Pengetahuan & Pemahaman (Knowing)", 2:"Aplikasi (Applying)", 3:"Penalaran (Reasoning)" };
+const COMP_SHORT = { 1:"Knowing", 2:"Applying", 3:"Reasoning" };
+const COMP_DESC = {
+ 1:"Pemahaman mendalam konsep dasar desain & produksi busana: bahan tekstil, teknik jahit, unsur desain, dan terminologi fashion (memahami, mengidentifikasi, mengklasifikasikan).",
+ 2:"Menerapkan konsep desain dan teknik konstruksi busana untuk menyelesaikan masalah praktis: memilih bahan, menentukan pola, atau teknik jahit sesuai kebutuhan desain.",
+ 3:"Menganalisis & mengevaluasi kebutuhan klien atau kasus desain untuk membuat keputusan terbaik berdasarkan fungsi, estetika, bahan, dan biaya."
+};
+const PROC_TABLE = [
+ [1,"Memahami","Konsep dasar desain & produksi busana: bahan tekstil, teknik jahit, unsur desain, terminologi fashion."],
+ [1,"Mengidentifikasi","Konsep dasar yang sama dalam konteks soal/kasus."],
+ [1,"Mengklasifikasikan","Jenis bahan, teknik jahit, unsur desain, terminologi fashion."],
+ [2,"Menerapkan","Konsep desain & konstruksi busana untuk masalah praktis (bahan, pola, teknik jahit)."],
+ [3,"Menganalisis","Kebutuhan klien / kasus desain → keputusan terbaik (fungsi, estetika, bahan, biaya)."],
+ [3,"Mengevaluasi","Alternatif desain & teknik → keputusan terbaik."]
+];
+const ELEMENTS = [
+ { n:1, name:"Wawasan Dunia Kerja Bidang Industri Busana (Fesyen)", desc:"Proses produksi busana custom made & massal, perawatan peralatan, product life cycle, teknologi digital, dan sustainable fashion.",
+   topics:["Custom made vs produksi massal (ready-to-wear)","Marker layout, grain line, nesting, efisiensi bahan","Perawatan mesin & peralatan jahit","Product life cycle & sustainable fashion (lingkungan, sosial, ekonomi)","Teknologi digital: CAD pattern, digital printing, e-commerce fashion"] },
+ { n:2, name:"Kecakapan Kerja Dasar (Basic Job Skills), K3 & Budaya Kerja", desc:"Ilustrasi anatomi tubuh, pengetahuan warna, unsur & prinsip desain, six basic style, eksplorasi gaya & tren, sumber ide, kolase, konstruksi busana (ukur–pola–pengembangan), prosedur pemotongan, dasar menjahit, mesin jahit, teknik jahit sesuai bahan, standar kualitas & finishing.",
+   topics:["Warna: primer–sekunder–tersier, skema harmoni (komplementer, analogus, triad)","Unsur & prinsip desain; siluet; six basic style","Pengukuran tubuh & pola dasar + pengembangan (kupnat, pecah pola)","Alat potong: straight knife, band knife, die cutting","Tusuk tangan: jelujur, tikam jejak, feston (berkepala), flanel, rantai","Mesin jahit: setelan, gangguan umum (jahitan loncat), perawatan","Finishing: obras, press, standar kualitas produk"] }
+];
+const MATRIX = [
+ [1,"Proses produksi busana Custom Made","Menganalisis proses produksi busana custom made"],
+ [1,"Proses produksi busana massal","Menganalisis proses produksi busana massal"],
+ [1,"Perawatan Peralatan","Menerapkan perawatan peralatan"],
+ [1,"Produk Life Cycle","Menerapkan product life cycle"],
+ [1,"Teknologi Digital","Menerapkan teknologi digital untuk mendukung inovasi"],
+ [1,"Sustainable fashion","Menerapkan isu keberlanjutan: aspek lingkungan, sosial, ekonomi"],
+ [2,"Dasar-dasar ilustrasi anatomi tubuh","Menerapkan ilustrasi anatomi tubuh sesuai desain busana"],
+ [2,"Pengetahuan Warna","Menerapkan pengetahuan warna dalam pembuatan desain"],
+ [2,"Unsur dan prinsip desain","Menganalisis unsur dan prinsip pada pembuatan desain"],
+ [2,"Style dan look (six basic style)","Menganalisis style dan look pada pembuatan desain"],
+ [2,"Eksplorasi gaya & selera sesuai mode dan tren","Mengidentifikasi eksplorasi gaya dan selera sesuai perkembangan mode"],
+ [2,"Sumber Ide","Menganalisis sumber ide pada pembuatan desain"],
+ [2,"Kolase dan desain busana sesuai tema","Menganalisis kolase dan desain sesuai tema"],
+ [2,"Konstruksi Busana (ukuran, pola dasar, pengembangan)","Memahami, menerapkan, menganalisis konstruksi busana"],
+ [2,"Prosedur pemotongan bahan","Memahami/mengidentifikasi prosedur pemotongan bahan"],
+ [2,"Dasar menjahit","Menerapkan dasar menjahit dalam pembuatan busana"],
+ [2,"Pengoperasian & perbaikan mesin jahit","Menerapkan pengoperasian dan perbaikan mesin jahit & mesin penyelesaian"],
+ [2,"Teknik menjahit sesuai jenis bahan","Mengidentifikasi teknik menjahit sesuai jenis bahan"],
+ [2,"Standar kualitas & hasil akhir finishing","Mengidentifikasi standar kualitas dan hasil akhir finishing produk"]
+];
+
+/* ============================================================ SOAL ============================================================ */
+const QUESTIONS = [
+/* ---------- RESMI 1–6 (Pusmendik) ---------- */
+{ id:"r1", elem:1, src:"resmi", comp:3, sub:"Proses produksi busana massal", type:"mcma", multi:true,
+ case:"Perusahaan garmen memproduksi rok A-line massal dengan kain motif garis searah (directional fabric). Kondisi marker layout: (1) sebagian pola berlawanan arah serat, (2) jarak antar pola lebar sehingga banyak ruang kosong, (3) pola kecil tidak dimanfaatkan, (4) arah motif belum dipertimbangkan. Manajer meminta perbaikan agar efisien dan kualitas terjaga.",
+ q:"Berdasarkan kasus tersebut, pernyataan yang BENAR dari hasil analisis perbaikan marker layout adalah … (jawaban benar lebih dari satu)",
+ opts:["Menyusun ulang pola agar seluruh grain line searah dengan arah serat kain","Menempatkan pola secara acak agar ruang kosong dapat terisi seluruhnya","Memanfaatkan potongan pola kecil untuk mengisi ruang kosong antar pola besar","Mengabaikan arah motif garis karena tidak mempengaruhi kualitas rok","Menata ulang posisi pola dengan teknik nesting untuk meningkatkan efisiensi bahan"],
+ key:[0,2,4], expl:"Kunci resmi: 1, 3, 5. Grain line harus searah serat agar jahitan tidak miring; pola kecil mengisi ruang sisa; nesting meningkatkan efisiensi. Menata acak dan mengabaikan motif justru merusak kualitas."},
+{ id:"r2", elem:2, src:"resmi", comp:1, sub:"Prosedur pemotongan bahan", type:"pg",
+ q:"Pernyataan yang tepat dalam proses memotong bahan (cutting) di industri garmen adalah …",
+ opts:["Alat yang digunakan dalam proses memotong bahan hanya gunting kain","Straight knife digunakan untuk memotong kain dengan tumpukan sedikit serta cocok untuk pola rumit","Pemotongan bahan mengabaikan marker layout yang telah dibuat","Memotong bahan pada bagian kerah dan kelim secara massal bisa menggunakan die cutting","Teknik memotong bahan dengan tumpukan yang tidak begitu tebal bisa menggunakan band knife"],
+ key:[3], expl:"Die cutting efisien untuk memotong massal bagian-bagian kecil/seragam seperti kerah dan kelim. Straight knife justru untuk tumpukan banyak; band knife untuk bentuk rumit; marker wajib dipedomani."},
+{ id:"r3", elem:2, src:"resmi", comp:2, sub:"Dasar menjahit", type:"pg",
+ q:"Mesin lubang kancing rusak, sehingga lubang kancing kemeja harus dibuat dengan jahit tangan. Tusuk yang tepat digunakan untuk membuat lubang kancing adalah tusuk …",
+ opts:["Rantai","Flannel","Feston","Feston berkepala","Jelujur ganda"],
+ key:[3], expl:"Tusuk feston berkepala = tusuk lubang kancing: simpul 'kepala' di tepi lubang membuat tepi kuat dan tidak bertiras. Feston biasa untuk penyelesaian tepi; flanel untuk kelim; jelujur untuk sementara."},
+{ id:"r4", elem:1, src:"resmi", comp:2, sub:"Produk Life Cycle", type:"cat", cats:["Benar","Salah"],
+ case:"Sebuah brand busana lokal menerapkan konsep life cycle produk untuk mengurangi dampak lingkungan, dengan kebijakan pada tahap produksi, distribusi, penggunaan, dan pasca-pakai.",
+ q:"Tentukan setiap pernyataan berikut Benar atau Salah.",
+ items:["Menggunakan bahan ramah lingkungan dan mudah didaur ulang merupakan bagian dari tahap produksi dalam life cycle","Mendesain produk fast fashion merupakan strategi yang sesuai dengan konsep life cycle","Memberikan layanan perbaikan (repair service) kepada konsumen membantu memperpanjang masa pakai produk"],
+ key:[0,1,0], expl:"Kunci resmi: A Benar, B Salah, C Benar. Fast fashion (produksi cepat, ganti model terus-menerus) bertentangan dengan life cycle berkelanjutan; repair service memperpanjang umur pakai."},
+{ id:"r5", elem:2, src:"resmi", comp:1, sub:"Eksplorasi gaya dan selera sesuai perkembangan mode dan tren", type:"pg",
+ case:"Perkembangan mode selalu berubah mengikuti zaman. Gaya berpakaian remaja dipengaruhi media sosial, desainer ternama, dan tren global. Namun seseorang tetap harus menyesuaikan dengan selera pribadi, bentuk tubuh, dan kebutuhan acara — mode yang tren belum tentu cocok untuk semua orang.",
+ q:"Berdasarkan bacaan tersebut, yang dimaksud dengan tren dalam dunia mode adalah …",
+ opts:["Gaya berpakaian yang tidak pernah berubah","Cara berpakaian yang hanya digunakan oleh desainer","Perkembangan gaya yang sedang populer pada waktu tertentu","Pakaian yang wajib digunakan oleh sekelompok anak remaja","Model busana yang tetap sepanjang masa"],
+ key:[2], expl:"Tren = perkembangan gaya yang populer pada waktu tertentu; sifatnya berubah-ubah, berbeda dengan gaya pribadi yang relatif tetap."},
+{ id:"r6", elem:1, src:"resmi", comp:3, sub:"Proses produksi busana custom made", type:"mcma", multi:true,
+ case:"Klien memesan gaun pesta (evening dress) body fit berbahan satin stretch. Hasil ukur: lingkar dada lebih besar dari standar, bahu agak turun, pinggang kecil, pinggul proporsional. Setelah fitting pertama: dada terlalu sempit, garis bahu jatuh ke belakang, pinggang sudah sesuai.",
+ q:"Berdasarkan kasus tersebut, pernyataan yang benar yaitu … (jawaban lebih dari satu)",
+ opts:["Melakukan penyesuaian pola pada bagian kupnat dada untuk menambah ruang pada lingkar dada","Mengganti bahan satin stretch dengan kain katun agar lebih mudah dijahit","Menyesuaikan garis bahu pada pola agar sesuai dengan bentuk bahu klien","Mengurangi lingkar pinggang karena model busana body fit","Melakukan fitting ulang setelah revisi pola dan perbaikan konstruksi"],
+ key:[0,2,4], expl:"Kunci resmi: 1, 3, 5. Masalah dada & bahu diperbaiki lewat revisi pola (kupnat dada, garis bahu) lalu fitting ulang. Mengganti bahan mengabaikan pesanan klien; pinggang yang sudah sesuai tidak perlu dikurangi."},
+
+/* ---------- LATIHAN E1 ---------- */
+{ id:"p1", elem:1, src:"latihan", comp:1, sub:"Proses produksi custom made", type:"pg",
+ q:"Produksi busana yang dibuat berdasarkan pesanan perorangan dengan ukuran tubuh dan keinginan pelanggan disebut …",
+ opts:["Ready-to-wear massal","Custom made","Fast fashion","Secondhand","Knock-down"],
+ key:[1], expl:"Custom made = dibuat khusus sesuai pesanan & ukuran klien; ready-to-wear = ukuran standar dijual langsung."},
+{ id:"p2", elem:1, src:"latihan", comp:1, sub:"Proses produksi massal", type:"pg",
+ q:"Busana yang diproduksi dalam jumlah besar dengan ukuran standar (S, M, L, XL) dan dijual langsung ke pasar disebut …",
+ opts:["Custom made","Haute couture","Massal / ready-to-wear","Made by order","Draping"],
+ key:[2], expl:"Produksi massal menggunakan ukuran standar untuk pasar luas — inilah ready-to-wear."},
+{ id:"p3", elem:1, src:"latihan", comp:2, sub:"Sustainable fashion", type:"mcma", multi:true,
+ q:"Kebijakan yang mencerminkan sustainable fashion adalah … (jawaban benar lebih dari satu)",
+ opts:["Menggunakan bahan ramah lingkungan dan serat alami organik","Menyediakan layanan perbaikan dan daur ulang produk lama","Mengoptimalkan sisa perca untuk produk kecil guna mengurangi limbah","Menerbitkan koleksi fast fashion baru setiap minggu","Membakar stok pakaian yang tidak terjual"],
+ key:[0,1,2], expl:"Keberlanjutan = lingkungan (bahan ramah limbah), sosial & ekonomi (perbaikan, daur ulang). Fast fashion mingguan dan pembakaran stok bertentangan."},
+{ id:"p4", elem:1, src:"latihan", comp:2, sub:"Perawatan peralatan", type:"pg",
+ q:"Perawatan rutin yang paling tepat agar mesin jahit awet dan bekerja lancar adalah …",
+ opts:["Membiarkan debu kain menumpuk agar mesin tidak karatan","Membersihkan rumah makao & memberi minyak pelumas khusus secara berkala","Menyimpan mesin di tempat lembap dekat jendela","Menjalankan mesin pada kecepatan maksimal setiap hari sebagai pemanasan","Membongkar total mesin sendiri setiap minggu"],
+ key:[1], expl:"SOP perawatan: bersihkan sisa benang/debu dan lumasi titik-titik pelumasan berkala; lingkungan lembap & debu justru merusak."},
+{ id:"p5", elem:1, src:"latihan", comp:3, sub:"Custom made vs massal", type:"pg",
+ q:"Keunggulan utama produksi custom made bagi pelanggan dibandingkan busana massal adalah …",
+ opts:["Harga paling murah dan stok selalu banyak","Kesesuaian pas badan dan personalisasi desain","Proses produksi paling cepat","Tidak perlu proses fitting","Motif selalu mengikuti tren global"],
+ key:[1], expl:"Custom made unggul pada fit & personalisasi; dari sisi harga/kecepatan justru kalah dari massal — keputusan sesuai fungsi & kebutuhan klien."},
+{ id:"p6", elem:1, src:"latihan", comp:2, sub:"Jenis produksi", type:"cat", cats:["Custom made","Massal"],
+ q:"Klasifikasikan setiap order berikut menurut jenis produksinya.",
+ items:["Gaun pengantin yang dipesan sesuai ukuran tubuh pribadi","1.200 seragam sekolah diproduksi dengan size chart S–XL","Jas pesanan klien dengan konsultasi desain dan dua kali fitting"],
+ key:[0,1,0], expl:"Pesanan personal + ukuran & fitting = custom made; jumlah besar dengan ukuran standar = massal."},
+{ id:"p7", elem:1, src:"latihan", comp:2, sub:"Teknologi digital", type:"pg",
+ q:"Pemanfaatan teknologi digital untuk membuat dan mengembangkan pola busana secara presisi sebelum dicetak ke kertas marker adalah …",
+ opts:["Draping manual di boneka jahit","Computer-Aided Design (CAD) pattern making","Menggambar pola dengan pensil di buku","Fitting langsung pada klien","Sablon manual"],
+ key:[1], expl:"CAD pattern making memungkinkan menggambar, grading, dan marker layout secara digital — inovasi teknologi di industri busana."},
+{ id:"p8", elem:1, src:"latihan", comp:3, sub:"Produk life cycle", type:"pg",
+ q:"Berdasarkan konsep life cycle, strategi desain yang paling efektif mengurangi limbah tekstil adalah …",
+ opts:["Merancang model yang cepat ketinggalan zaman","Merancang produk tahan lama, mudah diperbaiki, dan mudah didaur ulang","Menambah lapisan sintetis agar sulit terurai","Memperbanyak variasi warna dengan pewarna murah","Memproduksi stok berlebih untuk diskon"],
+ key:[1], expl:"Evaluasi alternatif: daya tahan + reparabilitas + recyclability memperpanjang siklus hidup produk dan menekan limbah."},
+
+/* ---------- LATIHAN E2 ---------- */
+{ id:"p9", elem:2, src:"latihan", comp:1, sub:"Pengetahuan warna", type:"pg",
+ q:"Warna yang dihasilkan dari pencampuran dua warna primer dengan perbandingan sama disebut warna …",
+ opts:["Tersier","Netral","Sekunder","Komplementer","Pastel"],
+ key:[2], expl:"Primer (merah, kuning, biru) dicampur berpasangan → sekunder (oranye, hijau, ungu); tersier = primer + sekunder."},
+{ id:"p10", elem:2, src:"latihan", comp:2, sub:"Pengetahuan warna", type:"pg",
+ q:"Untuk rancangan busana musim panas yang memberi kesan sejuk dan menenangkan, skema warna yang paling tepat adalah …",
+ opts:["Warna panas: merah, oranye, kuning","Warna dingin: biru, hijau, ungu","Hitam dan cokelat tua","Merah menyala dengan oranye neon","Kuning terang dan merah bata"],
+ key:[1], expl:"Menerapkan pengetahuan warna: warna dingin (cool) memberi kesan sejuk & tenang — sesuai fungsi desain musim panas."},
+{ id:"p11", elem:2, src:"latihan", comp:1, sub:"Unsur dan prinsip desain", type:"pg",
+ q:"Garis, bentuk, warna, tekstur, dan nilai gelap-terang dalam sebuah rancangan busana disebut …",
+ opts:["Prinsip desain","Unsur desain","Siluet","Style","Tren"],
+ key:[1], expl:"Unsur desain = elemen pembentuk (garis, warna, tekstur…); prinsip = cara mengaturnya (keseimbangan, proporsi, irama, kesatuan, penekanan)."},
+{ id:"p12", elem:2, src:"latihan", comp:1, sub:"Six basic style", type:"pg",
+ q:"Berikut yang termasuk dalam enam gaya dasar (six basic style) busana adalah …",
+ opts:["Sporty","Futuristik","Bohemian","Vintage","Minimalis"],
+ key:[0], expl:"Six basic style lazimnya: classic, sporty, feminine, masculine, romantic, exotic/dramatic. Futuristik/bohemian/vintage/minimalis adalah gaya turunan/era."},
+{ id:"p13", elem:2, src:"latihan", comp:2, sub:"Konstruksi busana — pengukuran", type:"pg",
+ q:"Ukuran yang diambil melingkar pada bagian dada paling penuh, dalam posisi horizontal dan tidak terlalu ketat, adalah …",
+ opts:["Lingkar pinggang","Lingkar panggul","Lingkar dada","Lingkar kerung lengan","Panjang punggung"],
+ key:[2], expl:"Lingkar dada diukur pada titik ter fullest — dasar pembuatan pola badan atas."},
+{ id:"p14", elem:2, src:"latihan", comp:2, sub:"Konstruksi busana — pola", type:"pg",
+ q:"Pola pertama yang dibuat langsung dari ukuran tubuh sebelum diubah sesuai model disebut …",
+ opts:["Pola pengembangan","Pola dasar","Pola draping","Marker","Pola komersial"],
+ key:[1], expl:"Pola dasar = cetakan awal dari ukuran tubuh; pola pengembangan = pola dasar yang diubah sesuai desain (kupnat digeser, garis leher diubah, dll.)."},
+{ id:"p15", elem:2, src:"latihan", comp:1, sub:"Dasar menjahit — tusuk tangan", type:"cat", cats:["Sambungan sementara","Penyelesaian tepi lubang kancing","Kelim agar tak terlihat di sisi baik"],
+ q:"Pasangkan setiap tusuk tangan dengan fungsi utamanya.",
+ items:["Tusuk jelujur","Tusuk feston berkepala","Tusuk flanel"],
+ key:[0,1,2], expl:"Jelujur untuk menjelujur sementara; feston berkepala = tusuk lubang kancing; flanel untuk kelim yang rapi di sisi baik kain."},
+{ id:"p16", elem:2, src:"latihan", comp:2, sub:"Perbaikan mesin jahit", type:"pg",
+ q:"Mesin jahit menghasilkan jahitan yang loncat-loncat (skip stitches). Penyebab yang paling umum adalah …",
+ opts:["Bahan terlalu tebal untuk jarum apa pun","Jarum tumpul, bengkok, atau pemasangan jarum tidak tepat","Benang atas berwarna terang","Meja mesin kurang lebar","Sepatu mesin berwarna pudar"],
+ key:[1], expl:"Jahitan loncat umumnya karena kondisi/pemasangan jarum; ganti jarum sesuai jenis bahan dan pasang hingga mentok dengan sisi yang benar."},
+{ id:"p17", elem:2, src:"latihan", comp:1, sub:"Prosedur pemotongan bahan", type:"pg",
+ q:"Mesin potong yang lazim digunakan untuk memotong kain bertumpuk banyak (layar panjang) di industri garmen adalah …",
+ opts:["Band knife","Straight knife","Gunting benang","Pisau lipat","Cutter kertas"],
+ key:[1], expl:"Straight knife untuk tumpukan banyak & potongan lurus/panjang; band knife untuk bentuk rumit/presisi; die cutting untuk bagian kecil massal."},
+{ id:"p18", elem:2, src:"latihan", comp:1, sub:"Standar kualitas & finishing", type:"mcma", multi:true,
+ q:"Yang termasuk kriteria hasil akhir busana berkualitas adalah … (jawaban benar lebih dari satu)",
+ opts:["Kampuh rata, rapi, dan tidak mengkerut","Tidak ada sisa benang menjuntai pada sisi luar","Ukuran sesuai spesifikasi dan simetris kiri–kanan","Tepi kain dibiarkan tanpa obras sehingga bertiras","Lubang kancing tidak diselesaikan"],
+ key:[0,1,2], expl:"Standar kualitas: jahitan rapi, bersih dari sisa benang, ukuran presisi; tepi wajib diselesaikan (obras/kelim) dan lubang kancing difinishing."},
+{ id:"p19", elem:2, src:"latihan", comp:3, sub:"Teknik menjahit sesuai jenis bahan", type:"pg",
+ q:"Klien memilih sifon yang tipis dan licin untuk blus. Keputusan teknik yang paling tepat agar hasil rapi adalah …",
+ opts:["Jarum besar №110 dengan setelan benang kendur","Jarum halus (№9–11), setelan tegangan disesuaikan, dan bantu dengan kertas tissue/stabilizer saat menjahit","Memotong dan menjahit tanpa disemat peniti","Menggunakan benang wol tebal","Kecepatan mesin maksimal tanpa press"],
+ key:[1], expl:"Bahan tipis licin butuh jarum halus, tegangan tepat, dan stabilisasi agar tidak mengerut/tersedot — analisis fungsi bahan vs teknik."},
+{ id:"p20", elem:2, src:"latihan", comp:3, sub:"Prinsip desain", type:"pg",
+ q:"Klien bertubuh mungil memilih kain bermotif bunga sangat besar sehingga tubuhnya 'tenggelam'. Prinsip desain yang dilanggar adalah …",
+ opts:["Irama (ritme)","Keseimbangan warna","Proporsi/skala","Kesatuan (unity)","Penekanan (accent)"],
+ key:[2], expl:"Skala motif harus sebanding dengan besar tubuh — ketidakseimbangan ukuran motif vs pemakai melanggar prinsip proporsi/skala."}
+];
+
+/* ---------- GLOSARIUM ---------- */
+const VOCAB = [
+ ["custom made","n","produksi sesuai pesanan & ukuran pribadi","E1"],
+ ["ready-to-wear","n","busana ukuran standar, siap dijual","E1"],
+ ["garmen","n","pabrik produksi busana massal","E1"],
+ ["marker layout","n","susunan pola di atas bahan untuk efisiensi potong","E1"],
+ ["grain line","n","arah serat kain; acuan penempatan pola","E1"],
+ ["nesting","n","teknik menata pola saling mengisi agar hemat bahan","E1"],
+ ["directional fabric","n","kain bermotif searah yang wajib diperhatikan saat memotong","E1"],
+ ["siluet A-line","n","siluet rok/gaun melebar ke bawah membentuk huruf A","E1"],
+ ["body fit","adj","model menempel mengikuti bentuk tubuh","E2"],
+ ["fitting","n","proses mencoba & mengevaluasi pas badan busana","E2"],
+ ["kupnat","n","lipit jahitan pada pola untuk membentuk lekuk tubuh","E2"],
+ ["pola dasar","n","pola awal dari ukuran tubuh sebelum dikembangkan","E2"],
+ ["pola pengembangan","n","pola dasar yang diubah sesuai desain","E2"],
+ ["draping","n","membentuk pola langsung di boneka jahit","E2"],
+ ["sketsa","n","gambar rancangan awal busana","E2"],
+ ["desain kerja","n","gambar teknis lengkap keterangan untuk penjahit","E2"],
+ ["moodboard","n","kolase sumber ide: warna, tekstur, tema","E2"],
+ ["satin","n","kain mengilap di sisi baik, licin","E2"],
+ ["stretch","adj","bahan elastis yang dapat melar","E2"],
+ ["sifon","n","kain tipis, ringan, licin, transparan","E2"],
+ ["katun","n","serat alami sejap & mudah menyerap keringat","E2"],
+ ["wol","n","serat hewan yang hangat untuk busana dingin","E2"],
+ ["sutra","n","serat alami halus berkilau bernilai tinggi","E2"],
+ ["linen","n","serat rami yang sejuk dan bertekstur","E2"],
+ ["perca","n","sisa potongan kain","E1"],
+ ["sustainable fashion","n","mode berkelanjutan: ramah lingkungan, sosial, ekonomi","E1"],
+ ["fast fashion","n","produksi model cepat & murah — boros sumber daya","E1"],
+ ["life cycle","n","siklus hidup produk: produksi–distribusi–pakai–pasca pakai","E1"],
+ ["upcycle","v","mengolah limbah menjadi produk bernilai lebih tinggi","E1"],
+ ["tusuk jelujur","n","tusuk sementara jarak teratur","E2"],
+ ["tusuk tikam jejak","n","tusuk kuat menyerupai jahitan mesin","E2"],
+ ["tusuk feston","n","tusuk penyelesaian tepi kain","E2"],
+ ["feston berkepala","n","tusuk lubang kancing dengan simpul kepala","E2"],
+ ["tusuk flanel","n","tusuk kelim agar rapi di sisi baik","E2"],
+ ["tusuk rantai","n","tusuk dekoratif berbentuk rantai","E2"],
+ ["obras","v","menyelesaikan tepi kain agar tidak bertiras","E2"],
+ ["kelim","n","lipatan tepi kain yang dijahit","E2"],
+ ["straight knife","n","mesin potong untuk tumpukan kain banyak","E2"],
+ ["band knife","n","mesin potong pita untuk bentuk rumit","E2"],
+ ["die cutting","n","cetak potong untuk bagian kecil massal (kerah, kelim)","E2"],
+ ["sepatu mesin","n","presser foot — penahan kain saat menjahit","E2"],
+ ["makao","n","rumah sekoci/tempat sekoci pada mesin","E2"],
+ ["tension","n","tegangan benang atas yang harus setimbang","E2"],
+ ["unsur desain","n","garis, bentuk, warna, tekstur, value","E2"],
+ ["prinsip desain","n","keseimbangan, proporsi, irama, penekanan, kesatuan","E2"],
+ ["six basic style","n","classic, sporty, feminine, masculine, romantic, exotic","E2"],
+ ["tren","n","gaya yang populer pada waktu tertentu","E2"],
+ ["warna primer","n","merah, kuning, biru — tidak dapat dicampur","E2"],
+ ["warna sekunder","n","hasil campur dua primer","E2"],
+ ["komplementer","adj","pasangan warna berseberangan di roda warna","E2"],
+ ["analogus","adj","warna bertetangga di roda warna","E2"],
+ ["triad","n","tiga warna berjarak sama (120°) di roda warna","E2"],
+ ["anatomi fashion","n","proporsi tubuh untuk ilustrasi desain","E2"],
+ ["size chart","n","tabel ukuran standar produksi massal","E1"]
+];
+</script>
+<script>
+/* ================= UTIL ================= */
+const $ = s => document.querySelector(s);
+const KEY = 'busana-lab-v1';
+let store = loadStore();
+function loadStore(){ try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.answers){ if(!s.ui) s.ui={}; return s; } }catch(e){} return {answers:{}, sims:[], known:{}, ui:{fs:1, welcome:0}}; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const L = i => String.fromCharCode(65+i);
+const TYPE_LABEL = { pg:'Pilihan Ganda (PG)', mcma:'PG Kompleks — Multi Jawaban (MCMA)', cat:'PG Kompleks — Kategori' };
+
+/* ================= NAV / ROUTER ================= */
+const ROUTES = [
+ ['home','Beranda','🏠'], ['materi','Materi & Matriks','📘'], ['resmi','Bank Soal Resmi','⭐'],
+ ['latihan','Latihan Mandiri','✏️'], ['simulasi','Simulasi TKA','⏱️'], ['glosarium','Glosarium','🃏'],
+ ['warna','Warna Lab','🎨'], ['kemajuan','Kemajuan Saya','🏅']
+];
+function renderNav(){
+ const cur = (location.hash||'#home').slice(1);
+ $('#nav').innerHTML = ROUTES.map(r=>`<button data-r="${r[0]}" class="${cur===r[0]?'on':''}"><span class="emo">${r[2]}</span><span>${r[1]}</span></button>`).join('');
+ $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.r; });
+}
+window.addEventListener('hashchange', render);
+
+function topChip(){
+ const total = QUESTIONS.length;
+ const done = QUESTIONS.filter(q=>store.answers[q.id]).length;
+ const best = store.sims.length? Math.max(...store.sims.map(s=>s.score)) : null;
+ $('#chip-progress').textContent = `${levelTitle()} • ${done}/${total} soal` + (best!==null?` • sim ${best}`:'');
+}
+function showToast(msg){ const t=$('#toast'); if(!t) return; t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+function confetti(el){
+ const r=el.getBoundingClientRect();
+ const colors=['#ec4899','#8b5cf6','#f59e0b','#10b981','#3b82f6','#f43f5e'];
+ for(let i=0;i<16;i++){
+  const c=document.createElement('div'); c.className='confetti';
+  c.style.left=(r.left+r.width/2)+'px'; c.style.top=(r.top+12)+'px'; c.style.background=colors[i%colors.length];
+  c.style.setProperty('--dx',(Math.random()*240-120)+'px'); c.style.setProperty('--dy',(Math.random()*-150-40)+'px');
+  document.body.appendChild(c); setTimeout(()=>c.remove(),950);
+ }
+}
+function levelTitle(){
+ const done=QUESTIONS.filter(q=>store.answers[q.id]).length;
+ if(store.sims.length && Math.max(...store.sims.map(s=>s.score))>=85) return '👑 Master Busana';
+ if(done>=20) return '🏅 Ahli Busana';
+ if(done>=10) return '🚀 Petualang';
+ if(done>=4) return '🌱 Rajin';
+ return '🐣 Pemula';
+}
+function fsApply(){ document.documentElement.style.setProperty('--fs', String(store.ui.fs||1)); }
+function goQuestion(q){
+ location.hash = q.src==='resmi' ? '#resmi' : '#latihan';
+ setTimeout(()=>{ const el=document.getElementById('q-'+q.id); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 120);
+}
+
+function render(){
+ renderNav(); topChip(); fsApply();
+ const fsSet=d=>{ store.ui.fs=Math.round(Math.min(1.4,Math.max(.9,(store.ui.fs||1)+d))*10)/10; save(); fsApply(); showToast('🔍 Ukuran huruf bacaan: '+Math.round(store.ui.fs*100)+'%'); };
+ $('#fs-minus').onclick=()=>fsSet(-.1);
+ $('#fs-plus').onclick=()=>fsSet(.1);
+ const r = (location.hash||'#home').slice(1);
+ const V = { home:vHome, materi:vMateri, resmi:()=>vBank('resmi'), latihan:()=>vBank('latihan'), simulasi:vSimulasi, glosarium:vGlosarium, warna:vWarna, kemajuan:vKemajuan };
+ (V[r]||vHome)();
+ window.scrollTo(0,0);
+}
+
+/* ================= RENDER SOAL ================= */
+function grade(q, sel){
+ if(q.type==='pg') return sel!==null && sel===q.key[0];
+ if(q.type==='mcma'){ return [...sel].slice().sort((a,b)=>a-b).join(',')===q.key.slice().sort((a,b)=>a-b).join(','); }
+ return q.key.every((k,i)=>sel[i]===k);
+}
+function keyLabel(q){
+ if(q.type==='pg') return L(q.key[0]);
+ if(q.type==='mcma') return q.key.map(L).join(', ');
+ return q.items.map((it,i)=>`${it} → ${q.cats[q.key[i]]}`).join(' | ');
+}
+function optsHtml(q){
+ const list = q.type==='cat'? q.items : q.opts;
+ if(q.type==='cat'){
+  return list.map((it,i)=>`<div class="catrow" data-i="${i}"><div class="item">${i+1}. ${esc(it)}</div><div class="catbtns">${q.cats.map((c,ci)=>`<button data-c="${ci}">${esc(c)}</button>`).join('')}</div></div>`).join('');
+ }
+ return list.map((o,i)=>`<button class="opt" data-i="${i}"><span class="key">${L(i)}.</span>${esc(o)}</button>`).join('');
+}
+function markOptions(q, el, sel){
+ if(q.type==='cat'){
+  el.querySelectorAll('.catrow').forEach(row=>{
+   const i=+row.dataset.i;
+   row.querySelectorAll('.catbtns button').forEach(b=>{
+    const c=+b.dataset.c;
+    b.classList.remove('sel');
+    if(c===q.key[i]) b.classList.add('ok');
+    else if(sel[i]===c) b.classList.add('bad');
+   });
+  });
+ } else if(q.type==='mcma'){
+  el.querySelectorAll('.opt').forEach(b=>{
+   const i=+b.dataset.i;
+   if(q.key.includes(i)) b.classList.add('ok');
+   else if(sel.has(i)) b.classList.add('bad');
+  });
+ } else {
+  el.querySelectorAll('.opt').forEach(b=>{
+   const i=+b.dataset.i;
+   if(i===q.key[0]) b.classList.add('ok');
+   else if(sel===i) b.classList.add('bad');
+  });
+ }
+}
+function renderQuestion(q, noLabel){
+ const host=document.createElement('div'); host.className='qcard';
+ host.id='q-'+q.id; host.dataset.lbl=noLabel||'';
+ const st=store.answers[q.id];
+ host.innerHTML = `
+  <div>
+   <span class="chip slate" style="font-size:12px">❓ ${noLabel||'Soal'}</span>
+   <span class="chip blue">Elemen ${q.elem}</span>
+   <span class="chip ${q.comp===1?'green':q.comp===2?'purple':'rose'}">K${q.comp} • ${COMP_SHORT[q.comp]}</span>
+   <span class="chip amber">${esc(q.sub)}</span>
+   <span class="chip green">${TYPE_LABEL[q.type]}</span>
+   ${st? `<span class="chip ${st.first?'green':'rose'}">${st.first?'✓ benar percobaan pertama':'✗ belum tepat'}</span>`:''}
+  </div>
+  ${q.case?`<div class="passage" style="margin:10px 0"><b>📋 Kasus:</b> ${esc(q.case)}</div>`:''}
+  <div class="qtext">${esc(q.q)}</div>
+  <div class="optszone">${optsHtml(q)}</div>
+  <div class="no-print" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap">
+    <button class="btn checkbtn" disabled>✔ Periksa Jawaban</button>
+    <button class="btn gray resetbtn" style="display:none">🔁 Coba Lagi</button>
+    <button class="btn ghost nextbtn" style="display:none">Lanjut →</button>
+  </div>
+  <div class="fbzone"></div>`;
+ const zone=host.querySelector('.optszone');
+ let sel = q.type==='pg'? null : q.type==='mcma'? new Set() : Array((q.items||[]).length).fill(null);
+ const btn=host.querySelector('.checkbtn');
+ const ready=()=>{ btn.disabled = q.type==='pg'? sel===null : q.type==='mcma'? sel.size===0 : sel.some(s=>s===null); };
+ if(q.type==='cat'){
+  zone.querySelectorAll('.catrow').forEach(row=>{
+   const i=+row.dataset.i;
+   row.querySelectorAll('.catbtns button').forEach(b=>{
+    b.onclick=()=>{ sel[i]=+b.dataset.c; row.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); ready(); };
+   });
+  });
+ } else if(q.type==='mcma'){
+  zone.querySelectorAll('.opt').forEach(b=>{
+   b.onclick=()=>{ const i=+b.dataset.i; if(sel.has(i)){sel.delete(i); b.classList.remove('sel');} else {sel.add(i); b.classList.add('sel');} ready(); };
+  });
+ } else {
+  zone.querySelectorAll('.opt').forEach(b=>{
+   b.onclick=()=>{ sel=+b.dataset.i; zone.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); ready(); };
+  });
+ }
+ btn.onclick=()=>{
+  const ok=grade(q,sel);
+  markOptions(q,zone,sel);
+  zone.querySelectorAll('button').forEach(b=>b.onclick=null);
+  const prev=store.answers[q.id]||{tries:0,first:null};
+  store.answers[q.id]={tries:prev.tries+1, first: prev.first===null? ok : prev.first, last: ok};
+  save(); topChip();
+  host.querySelector('.fbzone').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'🎉 Keren! Jawabanmu benar.':'💪 Belum tepat — semangat! Yuk, pahami pembahasannya.'}</b><br>Kunci: <b>${esc(keyLabel(q))}</b><div class="expl"><b>💡 Pembahasan:</b> ${esc(q.expl)}</div></div>`;
+  btn.style.display='none';
+  host.querySelector('.resetbtn').style.display='inline-flex';
+  host.querySelector('.nextbtn').style.display='inline-flex';
+  if(ok) confetti(host);
+ };
+ host.querySelector('.resetbtn').onclick=()=>{
+  const fresh=renderQuestion(q, host.dataset.lbl);
+  host.replaceWith(fresh);
+  fresh.scrollIntoView({behavior:'smooth', block:'center'});
+  showToast('🔁 Soal diulang — semangat!');
+ };
+ host.querySelector('.nextbtn').onclick=()=>{
+  const all=[...document.querySelectorAll('.qcard')];
+  const nx=all[all.indexOf(host)+1];
+  if(nx) nx.scrollIntoView({behavior:'smooth', block:'center'});
+  else showToast('🏁 Ini soal terakhir di halaman ini. Lanjut ke modul lain, yuk!');
+ };
+ return host;
+}
+
+/* ================= VIEWS ================= */
+function vHome(){
+ const total=QUESTIONS.length, done=QUESTIONS.filter(q=>store.answers[q.id]).length;
+ const firstOk=QUESTIONS.filter(q=>store.answers[q.id]&&store.answers[q.id].first).length;
+ const acc=done?Math.round(100*firstOk/done):0;
+ const best=store.sims.length?Math.max(...store.sims.map(s=>s.score)):null;
+ const known=Object.values(store.known).filter(Boolean).length;
+ const resmiQ=QUESTIONS.filter(q=>q.src==='resmi'), latQ=QUESTIONS.filter(q=>q.src==='latihan');
+ const dR=resmiQ.filter(q=>store.answers[q.id]).length, dL=latQ.filter(q=>store.answers[q.id]).length;
+ const nextQ=QUESTIONS.find(q=>!store.answers[q.id]);
+ $('#main').innerHTML=`
+ <div class="hero" style="background:linear-gradient(135deg,#db2777,#9333ea 55%,#6366f1)">
+  <h2>Halo, Calon Desainer! ${levelTitle()}</h2>
+  <p>Media persiapan <b>TKA Program Keahlian Busana (Desain Produksi Busana)</b> — sesuai kerangka resmi Pusmendik (merujuk Keputusan BSKAP No. 046/H/KR/2025). Belajar lewat <b>Jalur Belajar</b>: materi 2 elemen, <b>6 soal resmi</b>, latihan, simulasi berwaktu, glosarium, sampai 🎨 Warna Lab. Kamu pasti bisa! 💪</p>
+  <div class="grid g4" style="margin-top:16px">
+   <div class="stat"><b>${done}/${total}</b><span>soal dikerjakan</span></div>
+   <div class="stat"><b>${acc}%</b><span>akurasi percobaan pertama</span></div>
+   <div class="stat"><b>${best===null?'—':best}</b><span>skor simulasi terbaik</span></div>
+   <div class="stat"><b>${known}</b><span>istilah dikuasai</span></div>
+  </div>
+ </div>
+ ${store.ui.welcome?'':`<div class="card" style="border:1.5px solid #fbcfe8; background:linear-gradient(90deg,#fdf2f8,#eef2ff)">
+  <b style="font-size:15px">👋 Selamat datang!</b>
+  <p style="margin:6px 0 10px; font-size:13px; color:#4b5563">Media ini menemanimu berlatih TKA Busana. Progresmu <b>tersimpan otomatis</b> di perangkat ini. Ikuti Jalur Belajar sesuai urutan ya — pahami elemennya dulu, lalu kerjakan soal sambil membaca pembahasan.</p>
+  <button class="btn" id="welcome-ok">Mengerti, ayo mulai! 🚀</button></div>`}
+ <div class="card">
+  <h3 style="color:#831843; font-size:16px">🗺️ Jalur Belajarmu</h3>
+  <p class="small" style="margin:2px 0 10px">Klik langkahnya — disarankan berurutan dari 1 sampai 4.</p>
+  <div class="path">
+   <div class="step ${store.ui.vm?'done':''}" data-r="materi"><div class="n">${store.ui.vm?'✓':'1'}</div><b>📘 Pahami Materi</b><p>2 elemen, 3 level kompetensi & matriks resmi</p></div>
+   <div class="step ${dR&&dR===resmiQ.length?'done':''}" data-r="resmi"><div class="n">${dR&&dR===resmiQ.length?'✓':'2'}</div><b>⭐ Soal Resmi</b><p>${dR}/${resmiQ.length} soal Pusmendik dikerjakan</p></div>
+   <div class="step ${dL&&dL===latQ.length?'done':''}" data-r="latihan"><div class="n">${dL&&dL===latQ.length?'✓':'3'}</div><b>✏️ Latihan Mandiri</b><p>${dL}/${latQ.length} soal per elemen</p></div>
+   <div class="step ${store.sims.length?'done':''}" data-r="simulasi"><div class="n">${store.sims.length?'✓':'4'}</div><b>⏱️ Simulasi TKA</b><p>${store.sims.length?'skor terbaik '+best:'12 soal berwaktu 18 menit'}</p></div>
+  </div>
+  <button class="btn" id="go-next">${nextQ?'▶ Lanjutkan Belajar — kerjakan soal berikutnya':'🎉 Semua soal selesai — saatnya Simulasi!'}</button>
+ </div>
+ <h2 class="sec">Semua Modul</h2><p class="lead">Jelajahi bebas sesuai kebutuhanmu ✨</p>
+ <div class="grid g2">
+  ${mod('materi','📘','Materi & Matriks','Definisi, 2 elemen muatan resmi, level Knowing–Applying–Reasoning, dan matriks asesmen lengkap Pusmendik.')}
+  ${mod('resmi','⭐','Bank Soal Resmi','6 contoh soal resmi Pusmendik berbasis kasus garmen & butik (PG, MCMA, Kategori) + pembahasan.')}
+  ${mod('latihan','✏️','Latihan Mandiri','20 soal pengembangan: dunia kerja fesyen, sustainable fashion, warna, pola, tusuk jahit, mesin, dan finishing.')}
+  ${mod('simulasi','⏱️','Simulasi TKA','12 soal acak berwaktu 18 menit dengan laporan per level kompetensi layaknya ujian sesungguhnya.')}
+  ${mod('glosarium','🃏','Glosarium & Flashcard','50+ istilah busana & fesyen dengan makna dan mode kartu hafalan.')}
+  ${mod('warna','🎨','Warna Lab','Roda warna interaktif: komplementer, analogus, triad — plus kuis harmoni warna acak.')}
+ </div>`;
+ $('#main').querySelectorAll('.modcard').forEach(c=>c.onclick=()=>location.hash=c.dataset.r);
+ $('#main').querySelectorAll('.step').forEach(s=>s.onclick=()=>location.hash=s.dataset.r);
+ const wo=$('#welcome-ok'); if(wo) wo.onclick=()=>{ store.ui.welcome=1; save(); showToast('🚀 Semangat belajarnya!'); vHome(); };
+ $('#go-next').onclick=()=>{ if(nextQ){ goQuestion(nextQ); showToast('📌 Ini soal berikutnya untukmu. Semangat!'); } else location.hash='#simulasi'; };
+ function mod(r,emo,t,d){ return `<div class="modcard" data-r="${r}"><div class="bemo">${emo}</div><h3>${t}</h3><p>${d}</p></div>`; }
+}
+
+function vMateri(){
+ store.ui.vm=1; save();
+ const countBy=c=>QUESTIONS.filter(q=>q.comp===c).length;
+ $('#main').innerHTML=`
+ <h2 class="sec">Materi & Matriks Asesmen TKA Busana</h2>
+ <p class="lead">Ringkasan kerangka asesmen resmi Pusmendik untuk Program Keahlian Busana (SMK/MAK).</p>
+ <div class="card"><h3 style="color:#831843">1️⃣ Definisi</h3>
+  <p style="margin-top:6px">TKA Program Keahlian Busana menilai <b>pemahaman konseptual dan keterampilan analitis</b> murid dalam bidang busana: pengetahuan konseptual, faktual, dan prosedural hingga mampu <b>menerapkan dan menganalisis</b> penyelesaian permasalahan bidang busana.</p></div>
+ <div class="card"><h3 style="color:#831843">2️⃣ Dua Elemen Muatan (resmi)</h3>
+  ${ELEMENTS.map(el=>`<details class="acc"><summary>E${el.n} — ${el.name}</summary><div class="body">
+   <p>${el.desc}</p>
+   <p style="margin-top:8px"><b>Topik kunci di media ini:</b></p>
+   <ul style="padding-left:18px; margin-top:4px">${el.topics.map(t=>`<li>${t}</li>`).join('')}</ul>
+  </div></details>`).join('')}
+ </div>
+ <div class="card"><h3 style="color:#831843">3️⃣ Tiga Level Kompetensi</h3>
+  ${[1,2,3].map(c=>`<div class="card" style="background:#fdf7fb;margin:10px 0"><b style="color:#9d174d">Level ${c} — ${COMP_NAMES[c]}</b> <span class="chip slate">${countBy(c)} soal di bank soal media ini</span><p style="margin-top:4px">${COMP_DESC[c]}</p></div>`).join('')}
+  <details class="acc"><summary>Tabel proses berpikir resmi</summary><div class="body">
+   <table><tr><th>Level</th><th>Proses</th><th>Penjelasan</th></tr>
+   ${PROC_TABLE.map(p=>`<tr><td><b>${COMP_SHORT[p[0]]}</b></td><td>${p[1]}</td><td class="small">${p[2]}</td></tr>`).join('')}</table>
+  </div></details>
+ </div>
+ <div class="card"><h3 style="color:#831843">4️⃣ Matriks Asesmen Resmi</h3>
+  <table><tr><th>Elemen</th><th>Sub-elemen</th><th>Kompetensi yang diukur</th></tr>
+  ${MATRIX.map(m=>`<tr><td><b>E${m[0]}</b></td><td>${m[1]}</td><td class="small">${m[2]}</td></tr>`).join('')}</table>
+ </div>
+ <div class="card"><h3 style="color:#831843">5️⃣ Bentuk Soal & Strategi</h3>
+  <table><tr><th>Bentuk</th><th>Cara menjawab di media ini</th></tr>
+  <tr><td><b>Pilihan Ganda (PG)</b></td><td>Pilih satu opsi, lalu tekan “Periksa Jawaban”.</td></tr>
+  <tr><td><b>PG Kompleks — Multi Jawaban (MCMA)</b></td><td>Klik semua opsi yang benar (bisa lebih dari satu).</td></tr>
+  <tr><td><b>PG Kompleks — Kategori</b></td><td>Tetapkan kategori yang tepat untuk setiap butir.</td></tr></table>
+  <p class="small" style="margin-top:8px">Strategi: baca <b>kasus</b> seperti klien dunia nyata → identifikasi kata kunci (bahan, siluet, mesin, tusuk) → putuskan berdasarkan <b>fungsi, estetika, bahan, dan biaya</b>. Gunakan 🎨 Warna Lab untuk menguasai pengetahuan warna.</p>
+ </div>`;
+}
+
+function vBank(src){
+ const main=$('#main');
+ main.innerHTML = src==='resmi'
+  ? `<h2 class="sec">Bank Soal Resmi TKA Busana (Pusmendik)</h2><p class="lead">6 contoh soal resmi berbasis kasus garmen & butik dari dokumen Kerangka Asesmen TKA Busana. Kerjakan dan baca pembahasan untuk memahami pola soal.</p>`
+  : `<h2 class="sec">Latihan Mandiri</h2><p class="lead">20 soal pengembangan yang merata di 2 elemen muatan resmi. Setiap elemen diawali kartu ringkasan.</p>`;
+ const toc=document.createElement('div'); toc.className='card';
+ if(src==='latihan'){
+  toc.innerHTML='<b>Meloncat ke elemen:</b> '+[1,2].map(n=>`<button class="btn ghost" style="margin:4px" data-e="${n}">E${n}</button>`).join('');
+  main.appendChild(toc);
+  toc.querySelectorAll('button').forEach(b=>b.onclick=()=>{ document.getElementById('elem-E'+b.dataset.e)?.scrollIntoView({behavior:'smooth'}); });
+ }
+ let no=0;
+ if(src==='resmi'){
+  QUESTIONS.filter(q=>q.src==='resmi').forEach(q=>{ no++; main.appendChild(renderQuestion(q, `Soal Resmi #${no}`)); });
+ } else {
+  [1,2].forEach(n=>{
+   const el=ELEMENTS[n-1];
+   const qsT=QUESTIONS.filter(q=>q.src==='latihan'&&q.elem===n);
+   const doneT=qsT.filter(q=>store.answers[q.id]).length;
+   const sec=document.createElement('div'); sec.id='elem-E'+n; sec.className='card';
+   sec.innerHTML=`<h3 style="color:#831843">Elemen ${n} — ${esc(el.name)}</h3><div style="margin:6px 0"><span class="chip blue">E${n}</span><span class="chip ${doneT&&doneT===qsT.length?'green':'slate'}">${doneT&&doneT===qsT.length?'🎉 selesai':'📝'} ${doneT}/${qsT.length} soal dikerjakan</span></div><p class="small">${esc(el.desc)}</p>`;
+   main.appendChild(sec);
+   qsT.forEach(q=>{ no++; main.appendChild(renderQuestion(q, `Soal ${no}`)); });
+  });
+ }
+}
+
+/* ---------- SIMULASI ---------- */
+let sim=null;
+function vSimulasi(){
+ const main=$('#main');
+ if(!sim){
+  main.innerHTML=`<h2 class="sec">Simulasi TKA Busana</h2>
+  <p class="lead">Uji kemampuanmu dengan format mirip ujian: <b>12 soal</b> (4 Knowing, 4 Applying, 4 Reasoning) diambil acak dari bank soal, waktu <b>18 menit</b>, tanpa pembahasan selama pengerjaan.</p>
+  <div class="card">
+   <div class="grid g3">
+    <div class="stat" style="background:#fdf2f8;color:#831843"><b>12</b><span>butir soal</span></div>
+    <div class="stat" style="background:#fdf2f8;color:#831843"><b>18:00</b><span>menit</span></div>
+    <div class="stat" style="background:#fdf2f8;color:#831843"><b>3</b><span>level kompetensi</span></div>
+   </div>
+   <p class="small" style="margin:10px 0">Riwayat percobaan: ${store.sims.length? store.sims.slice(-5).map(s=>`<span class="chip slate">${s.date} — skor ${s.score}</span>`).join('') : 'belum ada'}.</p>
+   <button class="btn" id="start-sim">▶ Mulai Simulasi</button>
+  </div>`;
+  $('#start-sim').onclick=()=>{
+   const pick=(c,n)=>shuffle(QUESTIONS.filter(q=>q.comp===c)).slice(0,n);
+   sim={ qs: shuffle([...pick(1,4),...pick(2,4),...pick(3,4)]), sel:{}, left:18*60 };
+   vSimulasi();
+  };
+  return;
+ }
+ main.innerHTML=`<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+   <h2 class="sec" style="margin:0">Simulasi Berlangsung</h2><span class="timer" id="sim-timer">18:00</span>
+   <span class="small">Jawab semua soal, lalu tekan “Kumpulkan”.</span></div>
+  <div class="card" id="sim-dots"></div><div id="sim-qs"></div>
+  <div class="card no-print"><button class="btn ok" id="sim-submit">📤 Kumpulkan Jawaban</button>
+  <button class="btn gray" id="sim-cancel">Batalkan</button></div>`;
+ const dots=$('#sim-dots');
+ dots.innerHTML='<b>Kartu jawaban:</b><br>'+sim.qs.map((q,i)=>`<button class="ansdot" data-i="${i}">${i+1}</button>`).join('');
+ dots.querySelectorAll('.ansdot').forEach(b=>b.onclick=()=>document.getElementById('simq-'+b.dataset.i)?.scrollIntoView({behavior:'smooth'}));
+ const qsHost=$('#sim-qs');
+ sim.qs.forEach((q,i)=>{
+  const card=renderQuestion(q, `Nomor ${i+1}`);
+  card.id='simq-'+i;
+  card.querySelector('.checkbtn').style.display='none';
+  card.querySelector('.resetbtn').style.display='none';
+  card.querySelector('.nextbtn').style.display='none';
+  card.querySelector('.fbzone').remove();
+  enableExamSelect(q, card);
+  qsHost.appendChild(card);
+ });
+ sim.timer=setInterval(()=>{
+  sim.left--;
+  const m=Math.floor(sim.left/60), s=sim.left%60;
+  const el=$('#sim-timer'); if(el) el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(sim.left<=0){ clearInterval(sim.timer); finishSim(); }
+ },1000);
+ $('#sim-cancel').onclick=()=>{ clearInterval(sim.timer); sim=null; vSimulasi(); };
+ $('#sim-submit').onclick=()=>{ clearInterval(sim.timer); finishSim(); };
+}
+function enableExamSelect(q, card){
+ const zone=card.querySelector('.optszone');
+ sim.sel[q.id]= q.type==='pg'? null : q.type==='mcma'? new Set() : Array((q.items||[]).length).fill(null);
+ if(q.type==='cat'){
+  zone.querySelectorAll('.catrow').forEach(row=>{
+   const ri=+row.dataset.i;
+   row.querySelectorAll('.catbtns button').forEach(b=>{
+    b.onclick=()=>{ sim.sel[q.id][ri]=+b.dataset.c; row.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); paintDots(); };
+   });
+  });
+ } else if(q.type==='mcma'){
+  zone.querySelectorAll('.opt').forEach(b=>{
+   b.onclick=()=>{ const oi=+b.dataset.i; const s=sim.sel[q.id]; if(s.has(oi)){s.delete(oi); b.classList.remove('sel');} else {s.add(oi); b.classList.add('sel');} paintDots(); };
+  });
+ } else {
+  zone.querySelectorAll('.opt').forEach(b=>{
+   b.onclick=()=>{ sim.sel[q.id]=+b.dataset.i; zone.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); paintDots(); };
+  });
+ }
+}
+function paintDots(){
+ if(!sim) return;
+ document.querySelectorAll('.ansdot').forEach(b=>{
+  const q=sim.qs[+b.dataset.i]; const s=sim.sel[q.id];
+  const done = q.type==='pg'? s!==null : q.type==='mcma'? s.size>0 : s.every(x=>x!==null);
+  b.classList.toggle('done', done);
+ });
+}
+function finishSim(){
+ const qs=sim.qs;
+ let okCount=0; const byComp={1:[0,0],2:[0,0],3:[0,0]};
+ const rows=qs.map((q,i)=>{
+  const s=sim.sel[q.id]; const ok=grade(q,s);
+  if(ok) okCount++;
+  byComp[q.comp][0]+= ok?1:0; byComp[q.comp][1]++;
+  return {q,i,ok,s};
+ });
+ const score=Math.round(100*okCount/qs.length);
+ store.sims.push({date:new Date().toLocaleDateString('id-ID'), score, byComp:Object.fromEntries(Object.entries(byComp).map(([k,v])=>[k,`${v[0]}/${v[1]}`]))});
+ save();
+ const main=$('#main');
+ main.innerHTML=`<h2 class="sec">Hasil Simulasi</h2>
+ <div class="hero" style="padding:20px;background:linear-gradient(135deg,#db2777,#9333ea 55%,#6366f1)"><h2 style="font-size:34px">Skor: ${score}</h2><p>${okCount} dari ${qs.length} soal benar. ${score>=75?'🎉 Luar biasa — kamu siap TKA!':score>=55?'💪 Cukup baik — perbaiki level yang lemah di bawah.':'📚 Terus berlatih — mulai dari materi dan bank soal resmi.'}</p></div>
+ <div class="card"><b>Rincian per level kompetensi</b>
+  ${[1,2,3].map(c=>{const [a,b]=byComp[c]; const p=b?Math.round(100*a/b):0; return `<p style="margin:8px 0 0"><b>${COMP_NAMES[c]}</b> — ${a}/${b} (${p}%)</p><div class="bar"><i style="width:${p}%;background:linear-gradient(90deg,#db2777,#9333ea)"></i></div>`;}).join('')}
+ </div>
+ <h3 style="margin:14px 0 6px">Pembahasan</h3><div id="review"></div>
+ <div class="card no-print"><button class="btn" onclick="location.hash='#simulasi'">Ulangi Simulasi</button>
+ <button class="btn ghost" onclick="location.hash='#kemajuan'">Lihat Kemajuan</button></div>`;
+ const rev=$('#review');
+ rows.forEach(r=>{
+  const card=renderQuestion(r.q, `Nomor ${r.i+1} — ${r.ok?'✔':'✘'}`);
+  const zone=card.querySelector('.optszone');
+  markOptions(r.q, zone, r.s);
+  zone.querySelectorAll('button').forEach(b=>b.onclick=null);
+  card.querySelector('.checkbtn').style.display='none';
+  card.querySelector('.resetbtn').style.display='none';
+  card.querySelector('.nextbtn').style.display='none';
+  card.querySelector('.fbzone').innerHTML=`<div class="fb ${r.ok?'ok':'bad'}"><b>${r.ok?'✅ Jawabanmu benar.':'❌ Jawabanmu belum tepat.'}</b> Kunci: <b>${esc(keyLabel(r.q))}</b><div class="expl"><b>💡 Pembahasan:</b> ${esc(r.q.expl)}</div></div>`;
+  rev.appendChild(card);
+ });
+ sim=null; topChip();
+}
+
+/* ---------- GLOSARIUM ---------- */
+let glMode='list', glQuery='', glIdx=0, glDeck=[];
+function vGlosarium(){
+ const main=$('#main');
+ const filtered=VOCAB.filter(v=>(v[0]+' '+v[2]).toLowerCase().includes(glQuery.toLowerCase()));
+ const known=Object.values(store.known).filter(Boolean).length;
+ main.innerHTML=`<h2 class="sec">Glosarium Busana</h2>
+ <p class="lead">Istilah busana & fesyen yang muncul di media ini. ${known}/${VOCAB.length} ditandai dikuasai.</p>
+ <div class="card no-print">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <input type="text" id="gl-q" placeholder="🔍 Cari istilah atau makna… (mis. feston, E2, pola)" value="${esc(glQuery)}">
+   <button class="btn ${glMode==='list'?'':'ghost'}" id="gl-list">Daftar</button>
+   <button class="btn ${glMode==='card'?'':'ghost'}" id="gl-card">Mode Flashcard</button>
+  </div>
+ </div>
+ <div id="gl-body"></div>`;
+ $('#gl-q').oninput=e=>{ glQuery=e.target.value; vGlosarium(); $('#gl-q').focus(); };
+ $('#gl-list').onclick=()=>{glMode='list'; vGlosarium();};
+ $('#gl-card').onclick=()=>{glMode='card'; glDeck=shuffle(filtered.length?filtered:VOCAB); glIdx=0; vGlosarium();};
+ const body=$('#gl-body');
+ if(glMode==='list'){
+  body.innerHTML=`<div class="card"><table><tr><th>Istilah</th><th>Makna</th><th>Kelas</th><th>Elemen</th><th>Status</th></tr>
+  ${filtered.map(v=>`<tr><td><b>${v[0]}</b></td><td>${v[2]}</td><td><i>${v[1]}</i></td><td><span class="chip blue">${v[3]}</span></td><td><button class="btn gray" data-w="${esc(v[0])}" style="padding:3px 10px;font-size:11px">${store.known[v[0]]?'✔ dikuasai':'tandai'}</button></td></tr>`).join('')||'<tr><td colspan=5>Tidak ditemukan.</td></tr>'}
+  </table></div>`;
+  body.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ const w=b.dataset.w; store.known[w]=!store.known[w]; save(); vGlosarium(); });
+ } else {
+  if(!glDeck.length){ body.innerHTML='<div class="card">Tidak ada kartu untuk pencarian ini.</div>'; return; }
+  const v=glDeck[glIdx%glDeck.length];
+  body.innerHTML=`<div class="card" style="max-width:520px;margin:0 auto">
+   <div class="flip" id="flip"><div class="inner">
+    <div class="face front" style="background:linear-gradient(135deg,#db2777,#9333ea)"><div style="font-size:26px;font-weight:800">${v[0]}</div><div style="margin-top:6px;opacity:.85;font-size:12px">${v[1]} • ${v[3]}</div><div style="margin-top:14px;font-size:11px;opacity:.7">klik untuk membalik ↺</div></div>
+    <div class="face back" style="border-color:#db2777"><div style="font-size:16px;font-weight:700">${v[2]}</div><div style="margin-top:6px" class="small">${v[0]}</div></div>
+   </div></div>
+   <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+    <button class="btn gray" id="gl-prev">← Sebelumnya</button>
+    <button class="btn ${store.known[v[0]]?'ok':''}" id="gl-know">${store.known[v[0]]?'✔ Dikuasai':'Tandai dikuasai'}</button>
+    <button class="btn gray" id="gl-next">Lanjut →</button>
+   </div>
+   <p class="small" style="text-align:center;margin-top:8px">Kartu ${(glIdx%glDeck.length)+1} dari ${glDeck.length}</p>
+  </div>`;
+  $('#flip').onclick=e=>e.currentTarget.classList.toggle('flipped');
+  $('#gl-prev').onclick=()=>{glIdx=(glIdx-1+glDeck.length)%glDeck.length; vGlosarium();};
+  $('#gl-next').onclick=()=>{glIdx=(glIdx+1)%glDeck.length; vGlosarium();};
+  $('#gl-know').onclick=()=>{ store.known[v[0]]=!store.known[v[0]]; save(); vGlosarium(); };
+ }
+}
+
+/* ---------- WARNA LAB ---------- */
+function hslHex(h,s,l){
+ s/=100; l/=100;
+ const k=n=>(n+h/30)%12;
+ const a=s*Math.min(l,1-l);
+ const f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));
+ const to=x=>Math.round(255*x).toString(16).padStart(2,'0');
+ return ('#'+to(f(0))+to(f(8))+to(f(4))).toUpperCase();
+}
+let warnaQuiz=null;
+function vWarna(){
+ $('#main').innerHTML=`<h2 class="sec">🎨 Warna Lab</h2>
+ <p class="lead">Alat interaktif pengetahuan warna (Elemen 2): geser hue dan lihat skema harmoni — komplementer, analogus, triad — lengkap dengan kode warnanya, plus kuis acak.</p>
+ <div class="card">
+  <label class="small" for="wl-h"><b>Hue dasar:</b> <span id="wl-hv">210°</span></label>
+  <input type="range" id="wl-h" min="0" max="359" value="210" style="width:100%;accent-color:#9333ea">
+  <div id="wl-out" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"></div>
+  <div style="margin-top:14px"><button class="btn ghost" id="wl-rand">🎲 Kuis Harmoni Warna</button></div>
+  <div id="wl-quiz" style="margin-top:10px"></div>
+ </div>
+ <div class="card"><b>📖 Harmoni warna cepat:</b>
+  <table style="margin-top:8px"><tr><th>Skema</th><th>Rumus hue</th><th>Kesan dalam desain busana</th></tr>
+  <tr><td><b>Komplementer</b></td><td>h + 180°</td><td>Kontras kuat, berani, menonjol (aksen)</td></tr>
+  <tr><td><b>Analogus</b></td><td>h ± 30°</td><td>Serasi, tenang, alami — aman untuk set harian</td></tr>
+  <tr><td><b>Triad</b></td><td>h ± 120°</td><td>Ceria & seimbang; satu warna dominan, dua aksen</td></tr>
+  <tr><td><b>Monokromatik</b></td><td>h sama, nilai/saturasi beda</td><td>Elegan, rapi, mudah dipadukan</td></tr></table>
+ </div>`;
+ const draw=()=>{
+  const h=+$('#wl-h').value;
+  $('#wl-hv').textContent=h+'°';
+  const items=[['Dasar',h],['Komplementer',(h+180)%360],['Analogus −30°',(h+330)%360],['Analogus +30°',(h+30)%360],['Triad +120°',(h+120)%360],['Triad −120°',(h+240)%360]];
+  $('#wl-out').innerHTML=items.map(i=>`<div style="text-align:center"><div style="width:76px;height:76px;border-radius:16px;background:${hslHex(i[1],70,55)};border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18)"></div><div class="small" style="margin-top:5px"><b>${i[0]}</b><br>${hslHex(i[1],70,55)}<br>${i[1]}°</div></div>`).join('');
+ };
+ $('#wl-h').oninput=draw; draw();
+ $('#wl-rand').onclick=()=>{
+  const h=Math.floor(Math.random()*360);
+  const correct=(h+180)%360;
+  const opts=shuffle([correct,(h+90)%360,(h+45)%360,(h+270)%360]);
+  warnaQuiz={h,correct};
+  $('#wl-quiz').innerHTML=`<div class="catrow"><div class="item">🎲 Manakah swatch <b>komplementer</b> dari hue <b>${h}°</b> <span style="display:inline-block;width:18px;height:18px;border-radius:6px;background:${hslHex(h,70,55)};vertical-align:middle"></span> ?</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">${opts.map(o=>`<button class="opt" data-h="${o}" style="width:86px;justify-content:center;padding:8px"><span style="width:44px;height:44px;border-radius:12px;background:${hslHex(o,70,55)};display:inline-block"></span></button>`).join('')}</div>
+   <div id="wl-fb"></div></div>`;
+  $('#wl-quiz').querySelectorAll('.opt').forEach(b=>{
+   b.onclick=()=>{
+    const o=+b.dataset.h; const ok=o===correct;
+    $('#wl-quiz').querySelectorAll('.opt').forEach(x=>{ x.classList.remove('ok','bad'); if(+x.dataset.h===correct) x.classList.add('ok'); else if(x===b&&!ok) x.classList.add('bad'); x.onclick=null; });
+    $('#wl-fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}" style="margin-top:8px"><b>${ok?'🎉 Benar!':'💪 Belum tepat.'}</b> Komplementer = hue + 180° → (${h} + 180) mod 360 = <b>${correct}°</b>.</div>`;
+    if(ok) confetti($('#wl-quiz'));
+   };
+  });
+ };
+}
+
+/* ---------- KEMAJUAN ---------- */
+function vKemajuan(){
+ const done=QUESTIONS.filter(q=>store.answers[q.id]);
+ const firstOk=done.filter(q=>store.answers[q.id].first).length;
+ const perComp=[1,2,3].map(c=>{
+  const qs=done.filter(q=>q.comp===c); const ok=qs.filter(q=>store.answers[q.id].first).length;
+  return {c, n:qs.length, ok, p: qs.length?Math.round(100*ok/qs.length):0};
+ });
+ $('#main').innerHTML=`<h2 class="sec">Kemajuan Saya</h2>
+ <p class="lead">Progres tersimpan otomatis di perangkat ini (localStorage).</p>
+ <div class="grid g4">
+  <div class="card" style="margin:0"><b style="font-size:20px">${done.length}/${QUESTIONS.length}</b><div class="small">soal pernah dikerjakan</div></div>
+  <div class="card" style="margin:0"><b style="font-size:20px">${done.length?Math.round(100*firstOk/done.length):0}%</b><div class="small">akurasi percobaan pertama</div></div>
+  <div class="card" style="margin:0"><b style="font-size:20px">${store.sims.length}</b><div class="small">simulasi dilakukan</div></div>
+  <div class="card" style="margin:0"><b style="font-size:20px">${store.sims.length?Math.max(...store.sims.map(s=>s.score)):'—'}</b><div class="small">skor simulasi terbaik</div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><b>Akurasi per level kompetensi</b>
+  ${perComp.map(x=>`<p style="margin:10px 0 0"><b>${COMP_NAMES[x.c]}</b> — ${x.ok}/${x.n} (${x.p}%)</p><div class="bar"><i style="width:${x.p}%;background:linear-gradient(90deg,#db2777,#9333ea)"></i></div>`).join('')}
+ </div>
+ <div class="card"><b>Rincian per soal</b>
+  <table style="margin-top:8px"><tr><th>Soal</th><th>Sumber</th><th>Elemen</th><th>Level</th><th>Sub-kompetensi</th><th>Percobaan</th><th>Status</th></tr>
+  ${QUESTIONS.map(q=>{ const st=store.answers[q.id]; return `<tr><td><b>${q.id.toUpperCase()}</b></td><td>${q.src==='resmi'?'Resmi':'Latihan'}</td><td>E${q.elem}</td><td>${COMP_SHORT[q.comp]}</td><td class="small">${esc(q.sub)}</td><td>${st?st.tries:'0'}</td><td>${st? (st.first?'<span class="dot g"></span>benar pertama':'<span class="dot r"></span>perlu latihan') :'<span class="dot n"></span>belum'}</td></tr>`;}).join('')}
+  </table>
+ </div>
+ ${store.sims.length?`<div class="card"><b>Riwayat simulasi</b><table style="margin-top:8px"><tr><th>Tanggal</th><th>Skor</th><th>Knowing</th><th>Applying</th><th>Reasoning</th></tr>${store.sims.map(s=>`<tr><td>${s.date}</td><td><b>${s.score}</b></td><td>${s.byComp[1]||''}</td><td>${s.byComp[2]||''}</td><td>${s.byComp[3]||''}</td></tr>`).join('')}</table></div>`:''}
+ <div class="card no-print"><button class="btn" id="ex-csv">⬇ Ekspor Rapor (CSV)</button>
+ <button class="btn gray" id="re-set">Reset Semua Progres</button></div>`;
+ $('#ex-csv').onclick=exportCSV;
+ $('#re-set').onclick=()=>{ if(confirm('Hapus semua progres (jawaban, simulasi, istilah)?')){ store={answers:{},sims:[],known:{},ui:{fs:1,welcome:1}}; save(); render(); } };
+}
+function exportCSV(){
+ let csv='id;sumber;elemen;level;subkompetensi;bentuk;percobaan;benar_percobaan_pertama;benar_terakhir\n';
+ QUESTIONS.forEach(q=>{ const st=store.answers[q.id];
+  csv+=[q.id, q.src, 'E'+q.elem, COMP_SHORT[q.comp], '"'+q.sub+'"', q.type, st?st.tries:0, st?(st.first?'ya':'tidak'):'-', st?(st.last?'ya':'tidak'):'-'].join(';')+'\n';
+ });
+ try{
+  const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='rapor-tka-busana.csv'; document.body.appendChild(a); a.click(); a.remove();
+ }catch(e){
+  try{ navigator.clipboard.writeText(csv); alert('Unduhan tidak tersedia di pratinjau — CSV disalin ke clipboard.'); }catch(e2){ alert('Ekspor tidak didukung peramban ini.'); }
+ }
+}
+
+/* ================= INIT ================= */
+render();
+</script>
+</body></html>
